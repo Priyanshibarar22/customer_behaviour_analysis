@@ -1,91 +1,90 @@
-# 🛍️ Customer Shopping Behavior Analysis
----
+# Customer Shopping Behavior Analysis
 
-## 📌 Project Overview
-
-This project analyzes transactional retail data to answer key business questions around customer segmentation, revenue drivers, and shopping behavior. The workflow spans the full analytics pipeline — from raw data cleaning to a decision-ready interactive dashboard — and concludes with concrete, data-backed business recommendations.
-
-**Goal:** Uncover insights into spending patterns, customer segments, product preferences, and subscription behavior to guide strategic business decisions.
+A data analytics project analyzing retail transaction data to uncover customer spending patterns, product trends, and subscription behavior — using Python for data cleaning and EDA, SQL Server for business analysis, Power BI for dashboarding, and Gamma for the final presentation.
 
 ---
 
-## 🗂️ Dataset Summary
+## Overview
 
-| Attribute | Details |
+This project explores customer shopping behavior using transactional retail data to answer key business questions around revenue drivers, customer segmentation, and product performance. The workflow covers the full analytics pipeline: data cleaning and exploration in Python, structured business analysis in SQL Server, an interactive Power BI dashboard, a written report, and a stakeholder-ready presentation built with Gamma.
+
+**Objective:** Turn raw transactional data into clear, actionable insights that support strategic business decisions.
+
+---
+
+## Dataset
+
+- **Records:** 3,900 customer transactions
+- **Fields:** 18 columns covering demographics, purchase details, and shopping behavior
+- **Key columns:** Age, Gender, Location, Item Purchased, Category, Purchase Amount, Season, Discount Applied, Subscription Status, Review Rating, Shipping Type, Frequency of Purchases
+- **Data quality:** Missing values identified in `Review Rating` and handled during cleaning
+
+---
+
+## Tools
+
+| Purpose | Tool |
 |---|---|
-| **Rows** | 3,900 transactions |
-| **Columns** | 18 features |
-| **Demographics** | Age, Gender, Location, Subscription Status |
-| **Purchase Details** | Item Purchased, Category, Purchase Amount, Season, Size, Color |
-| **Behavioral Signals** | Discount Applied, Promo Code Used, Previous Purchases, Frequency of Purchases, Review Rating, Shipping Type |
-| **Data Quality** | 37 missing values in `Review Rating`, resolved via imputation |
+| Data cleaning & EDA | Python (Pandas) |
+| Business analysis | SQL Server |
+| Dashboarding | Power BI |
+| Reporting | Word / PDF |
+| Presentation | Gamma |
 
 ---
 
-## 🔧 Tech Stack & Workflow
+## Steps
 
-| Stage | Tools |
-|---|---|
-| Data Cleaning & Feature Engineering | Python (Pandas) |
-| Structured Business Analysis | SQL (PostgreSQL) |
-| Visualization & Reporting | Power BI |
+**1. Data Loading & Cleaning (Python)**
+- Loaded the dataset and inspected structure using `df.info()` and `.describe()`
+- Handled missing values in `Review Rating`
+- Standardized column names for consistency
+- Engineered new features (e.g., age groups, purchase frequency)
+- Removed redundant columns after a data consistency check
 
-### 1. Data Preparation (Python)
-- Loaded and explored the dataset using `pandas`, `df.info()`, and `.describe()`
-- Handled missing values in `Review Rating` via **category-wise median imputation**
-- Standardized column names to `snake_case` for consistency
-- **Feature engineering:**
-  - `age_group` — binned customer ages into segments
-  - `purchase_frequency_days` — derived from purchase cadence data
-- Ran a data consistency check and dropped the redundant `promo_code_used` column (highly correlated with `discount_applied`)
-- Loaded the cleaned DataFrame into **PostgreSQL** for downstream SQL analysis
+**2. Exploratory Data Analysis (Python)**
+- Analyzed spending patterns across demographics and categories
+- Identified trends in discounts, ratings, and shipping preferences
 
-### 2. Business Analysis (SQL)
-Ten targeted SQL queries were designed to answer real business questions, including:
-1. Revenue comparison by gender
-2. High-spending customers who used discounts
-3. Top 5 products by average rating
-4. Purchase amount comparison across shipping types
-5. Subscriber vs. non-subscriber spend and revenue
-6. Products most dependent on discounts
-7. Customer segmentation (New / Returning / Loyal)
-8. Top 3 best-selling products per category
-9. Correlation between repeat purchases and subscription status
-10. Revenue contribution by age group
+**3. SQL Analysis (SQL Server)**
+- Loaded the cleaned dataset into SQL Server
+- Wrote queries to answer business questions, including:
+  - Revenue by gender and age group
+  - High-spending discount users
+  - Top-rated and best-selling products
+  - Subscriber vs. non-subscriber comparison
+  - Customer segmentation (New / Returning / Loyal)
 
-### 3. Dashboard (Power BI)
-An interactive **Customer Behaviour Dashboard** was built with slicers for Subscription Status, Gender, Category, and Shipping Type, featuring:
+**4. Dashboard (Power BI)**
+- Built an interactive dashboard with filters for category, gender, subscription status, and shipping type
+- Visualized revenue, sales, and customer distribution across key segments
+
+**5. Report**
+- Documented methodology, findings, and business recommendations in a written report
+
+**6. Presentation (Gamma)**
+- Converted key findings into a concise, visual presentation for stakeholders using Gamma
+
+---
+
+## Dashboard
+
+The Power BI dashboard includes:
 - KPI cards for total customers and average purchase amount
-- Subscription status breakdown (donut chart)
-- Revenue and sales by category
+- Subscription status breakdown
+- Revenue and sales by product category
 - Revenue and sales by age group
+- Interactive filters for gender, category, and shipping type
 
 ---
 
-## 📊 Key Insights
+## Results
 
-| Question | Finding |
-|---|---|
-| **Revenue by Gender** | Male customers generated **$157,890** vs. **$75,191** from female customers |
-| **Top Rated Products** | Gloves (3.86★), Sandals (3.84★), Boots (3.82★), Hat (3.80★), Skirt (3.78★) |
-| **Shipping & Spend** | Express shipping customers spend slightly more on average (**$60.48** vs. **$58.46** for Standard) |
-| **Subscribers vs. Non-Subscribers** | Non-subscribers drive **~73% of total revenue** ($170,436 vs. $62,645), despite similar average spend (~$59–60) |
-| **Discount-Dependent Products** | Hats (50%), Sneakers (49.7%), Coats (49.1%) rely most heavily on discounts to sell |
-| **Customer Segments** | **Loyal: 3,116** \| Returning: 701 \| New: 83 — an overwhelmingly retained customer base |
-| **Repeat Buyers & Subscriptions** | Only **958 of 3,476** repeat buyers (>5 purchases) are subscribers — a large untapped conversion opportunity |
-| **Revenue by Age Group** | Fairly even spread — Young Adults lead ($62,143), followed by Middle-aged, Adult, and Senior segments |
+- Identified clear revenue differences across gender and age groups
+- Found that non-subscribers contribute the majority of total revenue, highlighting a conversion opportunity
+- Pinpointed products most dependent on discounts, informing pricing strategy
+- Segmented customers into New, Returning, and Loyal groups to guide retention efforts
+- Delivered recommendations on subscription promotion, loyalty programs, discount policy, and targeted marketing
 
 ---
 
-## 💡 Business Recommendations
-
-- **Boost Subscriptions** — Promote exclusive subscriber-only benefits to convert the large non-subscriber revenue base
-- **Customer Loyalty Programs** — Reward repeat buyers to accelerate movement into the "Loyal" segment
-- **Review Discount Policy** — Rebalance discount-heavy categories (Hats, Sneakers, Coats) to protect margins
-- **Product Positioning** — Feature top-rated products (Gloves, Sandals, Boots) more prominently in campaigns
-- **Targeted Marketing** — Prioritize high-revenue age groups and express-shipping users for personalized offers
-
----
-
-
-⭐ If you found this project useful or insightful, consider giving it a star!
